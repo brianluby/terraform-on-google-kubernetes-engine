@@ -37,5 +37,7 @@ resource "google_compute_instance" "bastion" {
       sudo apt update
       sudo apt install -y terraform
     EOT
+  # Startup script needs internet access (Cloud NAT) to download packages
+  depends_on = [ google_compute_router_nat.cloud_nat ]
 }
 
